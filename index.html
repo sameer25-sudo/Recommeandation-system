@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Combined Recommendation System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Unified Content Discovery</p>
+        <h1>Combined Recommendation System</h1>
+        <p class="hero-copy">
+          A simple recommendation app that suggests videos, music, podcasts,
+          movies, and news from one place using shared user preferences.
+        </p>
+      </section>
+
+      <section class="panel controls-panel">
+        <div class="panel-heading">
+          <h2>Your Preferences</h2>
+          <button id="resetButton" class="ghost-button" type="button">
+            Reset
+          </button>
+        </div>
+
+        <form id="preferencesForm" class="preferences-grid">
+          <div class="field">
+            <label for="userName">Name</label>
+            <input id="userName" name="userName" type="text" value="Alex" />
+          </div>
+
+          <div class="field">
+            <label for="mood">Current Mood</label>
+            <select id="mood" name="mood">
+              <option value="focused">Focused</option>
+              <option value="relaxed">Relaxed</option>
+              <option value="curious">Curious</option>
+              <option value="energetic">Energetic</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="duration">Available Time</label>
+            <select id="duration" name="duration">
+              <option value="short">Under 15 min</option>
+              <option value="medium" selected>15 to 45 min</option>
+              <option value="long">45+ min</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="contentMix">Content Mix</label>
+            <select id="contentMix" name="contentMix">
+              <option value="balanced" selected>Balanced</option>
+              <option value="learning">Learning-heavy</option>
+              <option value="entertainment">Entertainment-heavy</option>
+            </select>
+          </div>
+
+          <div class="field field-full">
+            <span class="field-label">Favorite Topics</span>
+            <div id="topicFilters" class="chip-group"></div>
+          </div>
+
+          <div class="field field-full">
+            <span class="field-label">Preferred Domains</span>
+            <div id="domainFilters" class="chip-group"></div>
+          </div>
+
+          <div class="field field-full">
+            <label for="userPrompt">Describe What You Want</label>
+            <textarea
+              id="userPrompt"
+              name="userPrompt"
+              rows="4"
+              placeholder="Example: I want a mix of inspiring science videos and thoughtful movies for a focused evening."
+            ></textarea>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel summary-panel">
+        <div>
+          <p class="summary-label">Profile Summary</p>
+          <h2 id="profileTitle">Recommendations for Alex</h2>
+          <p id="profileSummary" class="summary-copy"></p>
+          <p id="dateStatus" class="summary-copy"></p>
+          <p id="engineStatus" class="summary-copy"></p>
+        </div>
+        <div class="score-box">
+          <span class="score-box-label">Results</span>
+          <strong id="resultsCount">0</strong>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Recommendation Engine</h2>
+          <button id="analyzeButton" class="ghost-button" type="button">
+            Generate Recommendations
+          </button>
+        </div>
+        <p class="panel-note">
+          The system analyzes the user profile and free-form request, then uses
+          that plan to rank the catalog.
+        </p>
+        <p class="panel-note">
+          The recommendations stay easy to debug because the final score still
+          shows the reasons behind each result.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Recommended For You</h2>
+          <p class="panel-note">Transparent ranking with easy-to-debug scores.</p>
+        </div>
+        <div id="recommendations" class="card-grid"></div>
+      </section>
+    </main>
+
+    <script src="config.local.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
