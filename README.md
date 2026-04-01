@@ -38,11 +38,13 @@ The app then sorts by score and displays the top matches along with human-readab
 
 ## Setup
 
-1. Open [script.js](/home/ethan/Downloads/Computing%20Lab/beakt%20ka%20nakat/script.js).
-2. Set the `OPENAI_API_KEY` constant near the top of the file.
+1. Copy `config.example.js` to `config.local.js`.
+2. Put your real key in `config.local.js`.
 3. Add a natural-language request in `Describe What You Want`.
 4. Click `Generate Recommendations`.
 5. The app will generate a structured recommendation plan and show the top ranked results.
+
+`config.local.js` is ignored by Git, so your local API key will not be pushed to GitHub.
 
 For this demo, the API is called directly from the browser. That is convenient for debugging, but it is not appropriate for production. In a real application, move the API call to a backend service and keep the API key server-side.
 
@@ -61,3 +63,5 @@ Then visit `http://localhost:8000`.
 - `index.html` contains the UI layout
 - `styles.css` contains the styling
 - `script.js` contains the local catalog, API date fetch, recommendation request, state, and recommendation engine
+- `config.example.js` shows the expected local config structure
+- `DESIGN.md` describes the system design and architecture
